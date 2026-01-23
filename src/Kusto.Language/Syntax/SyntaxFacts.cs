@@ -364,6 +364,7 @@ namespace Kusto.Language.Syntax
                 new SyntaxData(SyntaxKind.BarToken, "|", SyntaxCategory.Punctuation),
                 new SyntaxData(SyntaxKind.LessThanBarToken, "<|", SyntaxCategory.Punctuation),
                 new SyntaxData(SyntaxKind.PlusToken, "+", SyntaxCategory.Operator, OperatorKind.Add),
+                new SyntaxData(SyntaxKind.PlusPlusToken, "++", SyntaxCategory.Operator, OperatorKind.Increment),
                 new SyntaxData(SyntaxKind.MinusToken, "-", SyntaxCategory.Operator, OperatorKind.Subtract),
                 new SyntaxData(SyntaxKind.AsteriskToken, "*", SyntaxCategory.Operator, OperatorKind.Multiply),
                 new SyntaxData(SyntaxKind.SlashToken, "/", SyntaxCategory.Operator, OperatorKind.Divide),
@@ -492,6 +493,7 @@ namespace Kusto.Language.Syntax
                 // unary operartor expressions
                 new SyntaxData(SyntaxKind.UnaryPlusExpression, "", SyntaxCategory.Node),
                 new SyntaxData(SyntaxKind.UnaryMinusExpression, "", SyntaxCategory.Node),
+                new SyntaxData(SyntaxKind.PrefixIncrementExpression, "", SyntaxCategory.Node),
 
                 // binary operator expressions
                 new SyntaxData(SyntaxKind.AddExpression, "", SyntaxCategory.Node),

@@ -331,6 +331,8 @@ namespace Kusto.Language.Parsing
                         return DotDotTokenInfo;
                     return DotTokenInfo;
                 case '+':
+                    if (Peek(text, pos + 1) == '+')
+                        return PlusPlusTokenInfo;
                     return PlusTokenInfo;
                 case '-':
                     return MinusTokenInfo;
@@ -1294,6 +1296,7 @@ namespace Kusto.Language.Parsing
         private static readonly TokenInfo DotDotTokenInfo = s_kindToTokenInfoMap[SyntaxKind.DotDotToken];
         private static readonly TokenInfo DotTokenInfo = s_kindToTokenInfoMap[SyntaxKind.DotToken];
         private static readonly TokenInfo PlusTokenInfo = s_kindToTokenInfoMap[SyntaxKind.PlusToken];
+        private static readonly TokenInfo PlusPlusTokenInfo = s_kindToTokenInfoMap[SyntaxKind.PlusPlusToken];
         private static readonly TokenInfo MinusTokenInfo = s_kindToTokenInfoMap[SyntaxKind.MinusToken];
         private static readonly TokenInfo AsteriskTokenInfo = s_kindToTokenInfoMap[SyntaxKind.AsteriskToken];
         private static readonly TokenInfo SlashTokenInfo = s_kindToTokenInfoMap[SyntaxKind.SlashToken];
