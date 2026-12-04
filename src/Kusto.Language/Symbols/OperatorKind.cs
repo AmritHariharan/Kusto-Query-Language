@@ -14,6 +14,7 @@ namespace Kusto.Language.Symbols
         // unary operators
         UnaryMinus, // negate
         UnaryPlus,
+        Increment, // ++ prefix increment
 
         // binary operators
         Add,

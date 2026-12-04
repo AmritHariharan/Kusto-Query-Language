@@ -332,6 +332,7 @@
         BarToken,
         LessThanBarToken,
         PlusToken,
+        PlusPlusToken,
         MinusToken,
         AsteriskToken,
         SlashToken,
@@ -465,6 +466,7 @@
         // unary operators
         UnaryPlusExpression,
         UnaryMinusExpression,
+        PrefixIncrementExpression,
 
         // binary operators
         AddExpression,

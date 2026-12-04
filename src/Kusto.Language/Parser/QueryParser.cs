@@ -2861,6 +2861,8 @@ namespace Kusto.Language.Parsing
         {
             switch (PeekToken().Kind)
             {
+                case SyntaxKind.PlusPlusToken:
+                    return new PrefixUnaryExpression(SyntaxKind.PrefixIncrementExpression, ParseToken(), ParseFunctionCallOrPath() ?? CreateMissingExpression());
                 case SyntaxKind.MinusToken:
                     return new PrefixUnaryExpression(SyntaxKind.UnaryMinusExpression, ParseToken(), ParseFunctionCallOrPath() ?? CreateMissingExpression());
                 case SyntaxKind.PlusToken:

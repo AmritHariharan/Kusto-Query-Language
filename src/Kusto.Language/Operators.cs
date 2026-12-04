@@ -60,6 +60,11 @@ namespace Kusto.Language
                 new Signature(UnaryReturnType, Tabularity.Scalar, new Parameter("operand", ParameterTypeKind.Summable)),
                 new Signature(ScalarTypes.Dynamic, new Parameter("operand", ScalarTypes.Dynamic)));
 
+        public static readonly OperatorSymbol Increment =
+            new OperatorSymbol(OperatorKind.Increment,
+                new Signature(UnaryReturnType, Tabularity.Scalar, new Parameter("operand", ParameterTypeKind.Summable)),
+                new Signature(ScalarTypes.Dynamic, new Parameter("operand", ScalarTypes.Dynamic)));
+
         private static TypeSymbol UnaryReturnType(CustomReturnTypeContext context)
         {
             // unary operator folds into constants w/o promotion
@@ -356,6 +361,7 @@ namespace Kusto.Language
             // unary
             UnaryMinus,
             UnaryPlus,
+            Increment,
 
             // binary
             And,

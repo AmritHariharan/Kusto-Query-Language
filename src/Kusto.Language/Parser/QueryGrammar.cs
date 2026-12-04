@@ -1255,6 +1255,10 @@ namespace Kusto.Language.Parsing
             var InvocationExpression =
                 First(
                     Rule(
+                        Token(SyntaxKind.PlusPlusToken).Hide(),
+                        FunctionCallOrPath,
+                        (op, expr) => (Expression)new PrefixUnaryExpression(SyntaxKind.PrefixIncrementExpression, op, expr)),
+                    Rule(
                         Token(SyntaxKind.MinusToken).Hide(),
                         FunctionCallOrPath,
                         (op, expr) => (Expression)new PrefixUnaryExpression(SyntaxKind.UnaryMinusExpression, op, expr)),
@@ -1415,6 +1419,10 @@ namespace Kusto.Language.Parsing
 
             var UnaryPlusOrMinus =
                 First(
+                    Rule(
+                        Token(SyntaxKind.PlusPlusToken).Hide(),
+                        RequiredFunctionCallOrPath,
+                        (op, expr) => (Expression)new PrefixUnaryExpression(SyntaxKind.PrefixIncrementExpression, op, expr)),
                     Rule(
                         Token(SyntaxKind.PlusToken).Hide(),
                         RequiredFunctionCallOrPath,

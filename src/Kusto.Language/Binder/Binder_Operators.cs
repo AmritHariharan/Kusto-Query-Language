@@ -179,6 +179,8 @@ namespace Kusto.Language.Binding
                     return OperatorKind.UnaryMinus;
                 case SyntaxKind.UnaryPlusExpression:
                     return OperatorKind.UnaryPlus;
+                case SyntaxKind.PrefixIncrementExpression:
+                    return OperatorKind.Increment;
                 case SyntaxKind.EqualExpression:
                     return OperatorKind.Equal;
                 case SyntaxKind.NotEqualExpression:
